@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Native Developer Roadmap — 1-Month Plan &amp; Interview Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          React Native CLI • Beginner to Job Ready
+        </div>
+        <h1>React Native Developer Roadmap</h1>
+        <p class="subtitle">
+          Complete 10-module syllabus, 1-month accelerated study plan, 4 portfolio projects, and Turing interview preparation.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <div class="overall-progress-card" aria-label="Overall learning progress">
+          <div class="progress-meta">
+            <span>Overall Progress</span>
+            <strong id="overall-percent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-counts">
+            <span id="syllabus-count">0/0 topics</span>
+            <span>•</span>
+            <span id="plan-count">0/0 plan tasks</span>
+            <span>•</span>
+            <span id="interview-count">0/0 Q&amp;As</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle color theme">
+            <span id="theme-icon">☀️</span> Light Mode
+          </button>
+          <button type="button" id="reset-progress" class="btn btn-danger-ghost" title="Clear all saved checkboxes">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Roadmap sections">
+    <div class="container nav-inner">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="plan">
+          1-Month Plan
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="syllabus">
+          Full Syllabus <span class="badge-count" id="tab-badge-syllabus">10</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="projects">
+          Projects <span class="badge-count">4</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="interview">
+          Interview Prep <span class="badge-count" id="tab-badge-interview">15</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="timeline">
+          CLI vs Expo &amp; Timeline
+        </button>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="global-search"
+          placeholder="Search topics, hooks, ADB, Redux, interview Qs..."
+          aria-label="Search syllabus and interview questions"
+        />
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- SECTION 1: 1-MONTH ACCELERATED PLAN -->
+    <section id="panel-plan" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>1-Month Intensive Study Plan (30 Days)</h2>
+          <p class="section-desc">
+            A structured 4-week sprint (~2.5–3.5 hours/day) taking you from JavaScript &amp; React fundamentals to React Native CLI builds, native Android concepts, and Turing interview readiness.
+          </p>
+        </div>
+        <div class="week-filter-pills" id="week-filter-pills">
+          <button type="button" class="pill active" data-week="all">All 4 Weeks</button>
+          <button type="button" class="pill" data-week="1">Week 1</button>
+          <button type="button" class="pill" data-week="2">Week 2</button>
+          <button type="button" class="pill" data-week="3">Week 3</button>
+          <button type="button" class="pill" data-week="4">Week 4</button>
+        </div>
+      </div>
+
+      <div id="plan-weeks-container" class="weeks-grid"></div>
+    </section>
+
+    <!-- SECTION 2: FULL SYLLABUS (10 MODULES) -->
+    <section id="panel-syllabus" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <div>
+          <h2>React Native Developer Syllabus — Basic to Advanced</h2>
+          <p class="section-desc">
+            Step-by-step learning roadmap from JavaScript fundamentals to production Play Store deployment. Check off topics as you master them.
+          </p>
+        </div>
+        <div class="syllabus-controls">
+          <button type="button" id="toggle-all-modules" class="btn btn-secondary">Collapse All</button>
+          <label class="toggle-chip">
+            <input type="checkbox" id="hide-completed-topics" />
+            <span>Hide completed</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="syllabus-container" class="modules-stack"></div>
+    </section>
+
+    <!-- SECTION 3: PRACTICAL PROJECTS -->
+    <section id="panel-projects" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Practical Projects for Learning</h2>
+          <p class="section-desc">
+            Build these 4 progressive mobile apps to solidify your skills and create a job-ready React Native CLI portfolio.
+          </p>
+        </div>
+      </div>
+
+      <div id="projects-container" class="projects-grid"></div>
+    </section>
+
+    <!-- SECTION 4: INTERVIEW PREPARATION (TURING) -->
+    <section id="panel-interview" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Interview Preparation — React Native</h2>
+          <p class="section-desc">
+            Curated technical interview questions &amp; answers covering core concepts, architecture (Bridge, JSI, Fabric), performance, and native modules.
+          </p>
+        </div>
+        <a
+          href="https://www.turing.com/interview-questions/react-native"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="turing-source-card"
+        >
+          <span class="turing-badge">Reference Source</span>
+          <strong>Turing: React Native Interview Questions ↗</strong>
+        </a>
+      </div>
+
+      <div class="interview-toolbar">
+        <div class="difficulty-pills" id="difficulty-filters">
+          <button type="button" class="pill active" data-diff="all">All Levels</button>
+          <button type="button" class="pill" data-diff="Beginner">Beginner</button>
+          <button type="button" class="pill" data-diff="Intermediate">Intermediate</button>
+          <button type="button" class="pill" data-diff="Advanced">Advanced</button>
+        </div>
+        <button type="button" id="toggle-all-answers" class="btn btn-secondary">Expand All Answers</button>
+      </div>
+
+      <div id="interview-container" class="interview-list"></div>
+    </section>
+
+    <!-- SECTION 5: CLI VS EXPO & RECOMMENDED TIMELINE -->
+    <section id="panel-timeline" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <div>
+          <h2>React Native CLI vs Expo &amp; Recommended Timeline</h2>
+          <p class="section-desc">
+            Understand the standard 12–13 week pacing vs the 1-month intensive track, and why React Native CLI is prioritized for production mobile engineering.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="info-card highlight-card">
+          <div class="card-eyebrow">Focus Strategy</div>
+          <h3>Important: React Native CLI vs Expo</h3>
+          <p>
+            Since your goal is to master <strong>React Native CLI</strong> for professional mobile app development, focus directly on the native toolchain — you don't need to learn Expo first.
+          </p>
+          <ul class="checklist-static">
+            <li><strong>React Native CLI:</strong> Full control over native iOS &amp; Android projects</li>
+            <li><strong>Android Studio &amp; Android SDK:</strong> Emulator management &amp; native debugging</li>
+            <li><strong>Gradle:</strong> Build configuration, dependencies, flavors &amp; variants</li>
+            <li><strong>ADB (Android Debug Bridge):</strong> Device logs, port forwarding &amp; APK installs</li>
+            <li><strong>Native Android Configuration:</strong> <code>AndroidManifest.xml</code>, permissions &amp; Native Modules</li>
+            <li><strong>APK / AAB Generation:</strong> Signed release builds for Play Store deployment</li>
+          </ul>
+          <div class="callout-tip">
+            <strong>Recommendation:</strong> Start with JavaScript fundamentals, then React, and finally React Native. Don't jump directly into advanced mobile concepts before mastering state, props, hooks, and Flexbox.
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="card-eyebrow">Standard Pacing (~12–13 Weeks)</div>
+          <h3>Recommended Learning Timeline</h3>
+          <p>
+            If you prefer a relaxed pace alongside full-time work or classes, follow this 12–13 week breakdown. Otherwise, use the <strong>1-Month Plan</strong> tab for an intensive daily sprint.
+          </p>
+          <div class="table-wrap">
+            <table class="timeline-table">
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Standard Duration</th>
+                  <th>1-Month Sprint</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>JavaScript fundamentals</td>
+                  <td>2 weeks</td>
+                  <td>Days 1–4</td>
+                </tr>
+                <tr>
+                  <td>React fundamentals</td>
+                  <td>1–2 weeks</td>
+                  <td>Days 5–7</td>
+                </tr>
+                <tr>
+                  <td>React Native basics</td>
+                  <td>2 weeks</td>
+                  <td>Days 8–11</td>
+                </tr>
+                <tr>
+                  <td>Navigation and APIs</td>
+                  <td>2 weeks</td>
+                  <td>Days 12–17</td>
+                </tr>
+                <tr>
+                  <td>Storage and Redux</td>
+                  <td>1 week</td>
+                  <td>Days 18–21</td>
+                </tr>
+                <tr>
+                  <td>Advanced concepts</td>
+                  <td>2 weeks</td>
+                  <td>Days 22–26</td>
+                </tr>
+                <tr>
+                  <td>Projects and deployment</td>
+                  <td>2 weeks</td>
+                  <td>Days 27–30</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>Total</th>
+                  <th>~12–13 weeks</th>
+                  <th>4 weeks (30 days)</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>React Native Developer Roadmap • Progress saved automatically in your browser (<code>localStorage</code>)</span>
+      <a href="https://www.turing.com/interview-questions/react-native" target="_blank" rel="noopener noreferrer">
+        Turing React Native Interview Guide ↗
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
